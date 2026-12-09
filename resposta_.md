@@ -1,6 +1,6 @@
-# Projeto Final - Controle 1
+# Projeto Final – Controle 1
 
-17 de novembro de 2026
+8 de dezembro de 2026
 
 Alunos: Vitor Kenji Zoppo Yamada e Adryan Castro Feres
 
@@ -51,7 +51,7 @@ $$28s^2 + 160(28) = 0 \implies s^2 = -160 \implies s = \pm j\sqrt{160} = \pm j12
 
 ### Diagrama de Bode e Estabilidade
 
-Na frequência de cruzamento de fase $\omega_{pc} = 12,65\text{ rad/s}$, onde $\angle G(j\omega_{pc}) = -180^\circ$, o módulo da planta vale:
+Na frequência de cruzamento de fase $\omega_{cf} = 12,65\text{ rad/s}$, onde $\angle G(j\omega_{cf}) = -180^\circ$, o módulo da planta vale:
 
 $$|G(j12,65)| = \frac{160}{12,65\sqrt{12,65^2 + 8^2}\sqrt{12,65^2 + 20^2}} = 0,0357$$
 
@@ -59,7 +59,7 @@ Logo, a margem de ganho original é:
 
 $$MG_{\text{orig}} = 20\log_{10}\left(\frac{1}{0,0357}\right) = 28,94\text{ dB}$$
 
-Para a margem de fase, procuramos a frequência de cruzamento de ganho $\omega_{gc}$ em que $|G(j\omega_{gc})| = 1$, encontrando $\omega_{gc} = 0,99\text{ rad/s}$. Calculando a fase nessa frequência:
+Para a margem de fase, procuramos a frequência de cruzamento de ganho $\omega_{cg}$ em que $|G(j\omega_{cg})| = 1$, encontrando $\omega_{cg} = 0,99\text{ rad/s}$. Calculando a fase nessa frequência:
 
 $$\angle G(j0,99) = -90^\circ - \arctan\left(\frac{0,99}{8}\right) - \arctan\left(\frac{0,99}{20}\right) = -99,90^\circ$$
 
@@ -67,7 +67,7 @@ $$MF_{\text{orig}} = 180^\circ - 99,90^\circ = 80,10^\circ$$
 
 ![Diagrama de Bode de G(s)](item_a_Bode.png)
 
-Com base nos dois diagramas, concluímos que o sistema original em malha fechada unitária ($K_a = 1$) é estável, já que o ganho está dentro da faixa $0 < 1 < 28$, ambas as margens são positivas ($MG_{\text{orig}} = 28,94\text{ dB}$ e $MF_{\text{orig}} = 80,10^\circ$) e $\omega_{gc} < \omega_{pc}$. Entretanto, o ganho estático ainda não satisfaz as especificações exigidas no item seguinte.
+Com base nos dois diagramas, concluímos que o sistema original em malha fechada unitária ($K_a = 1$) é estável, já que o ganho está dentro da faixa $0 < 1 < 28$, ambas as margens são positivas ($MG_{\text{orig}} = 28,94\text{ dB}$ e $MF_{\text{orig}} = 80,10^\circ$) e $\omega_{cg} < \omega_{cf}$. Entretanto, o ganho estático ainda não satisfaz as especificações exigidas no item seguinte.
 
 ## Item (b)
 
@@ -87,13 +87,13 @@ $$\alpha = \frac{z_{\text{av}}}{p_{\text{av}}} = \frac{1,5}{2,5} = 0,60$$
 
 $$\phi_m = \arcsin\left(\frac{1 - \alpha}{1 + \alpha}\right) = 14,48^\circ, \qquad \omega_m = \sqrt{z_{\text{av}} p_{\text{av}}} = \sqrt{1,5 \cdot 2,5} = 1,94\text{ rad/s}$$
 
-Associando essa seção à planta, a frequência em que $\angle[G_{\text{av}}(j\omega)G(j\omega)] = -180^\circ$ passa para $\omega_{pc,\text{av}} = 13,69\text{ rad/s}$. Nessa frequência, $|G_{\text{av}}(j13,69)| = 0,9896$ e $|G(j13,69)| = 0,03041$, resultando em $|G_{\text{av}}(j13,69)G(j13,69)| = 0,03009$.
+Associando essa seção à planta, a frequência em que $\angle[G_{\text{av}}(j\omega)G(j\omega)] = -180^\circ$ passa para $\omega_{cf,\text{av}} = 13,69\text{ rad/s}$. Nessa frequência, $|G_{\text{av}}(j13,69)| = 0,9896$ e $|G(j13,69)| = 0,03041$, resultando em $|G_{\text{av}}(j13,69)G(j13,69)| = 0,03009$.
 
 Em seguida, ajustamos o ganho $K_{c,b}$ mirando uma margem de ganho inicial de $30,80\text{ dB}$ ($|L|_{\text{alvo}} = 10^{-30,80/20} = 0,02884$), deixando uma pequena folga para compensar o ligeiro atraso de fase que a rede de atraso ainda introduz em alta frequência:
 
 $$K_{c,b} = \frac{0,02884}{0,03009} = 0,9584$$
 
-Por fim, dimensionamos a seção de atraso para garantir $K_v = 10\text{ s}^{-1}$. Escolhendo o zero em $z_{\text{at}} = 0,10$ (bem abaixo de $\omega_{gc}$ para não prejudicar a fase na região de cruzamento):
+Por fim, dimensionamos a seção de atraso para garantir $K_v = 10\text{ s}^{-1}$. Escolhendo o zero em $z_{\text{at}} = 0,10$ (bem abaixo de $\omega_{cg}$ para não prejudicar a fase na região de cruzamento):
 
 $$K_v = K_{c,b}\left(\frac{z_{\text{av}}}{p_{\text{av}}}\right)\left(\frac{z_{\text{at}}}{p_{\text{at}}}\right)K_{v,\text{orig}} = 10 \implies \beta = \frac{z_{\text{at}}}{p_{\text{at}}} = \frac{10}{0,9584 \cdot 0,60 \cdot 1} = 17,39$$
 
@@ -108,10 +108,10 @@ $$C_b(s) = 0,9584\left(\frac{s + 1,5}{s + 2,5}\right)\left(\frac{s + 0,10}{s + 0
 Avaliando a malha aberta compensada $L_b(s) = C_b(s)G(s)$, obtemos:
 
 - $K_v = \lim_{s\to 0} s C_b(s)G(s) = \dfrac{0,1438}{0,01438} \cdot 1,00 = 10,00\text{ s}^{-1}$ (atende $K_v = 10\text{ s}^{-1}$);
-- $MG = 30,67\text{ dB}$ em $\omega_{pc} = 13,59\text{ rad/s}$ (atende $MG \ge 30\text{ dB}$);
-- $MF = 83,53^\circ$ em $\omega_{gc} = 0,61\text{ rad/s}$ (atende $MF \ge 80^\circ$).
+- $MG = 30,67\text{ dB}$ em $\omega_{cf} = 13,59\text{ rad/s}$ (atende $MG \ge 30\text{ dB}$);
+- $MF = 83,53^\circ$ em $\omega_{cg} = 0,61\text{ rad/s}$ (atende $MF \ge 80^\circ$).
 
-Como $MG > 0\text{ dB}$, $MF > 0^\circ$ e $\omega_{gc} < \omega_{pc}$, o sistema compensado é estável em malha fechada (os polos de malha fechada ficam em $-20,62$, $-5,46$, $-3,89$, $-0,41$ e $-0,13$, todos no semiplano esquerdo).
+Como $MG > 0\text{ dB}$, $MF > 0^\circ$ e $\omega_{cg} < \omega_{cf}$, o sistema compensado é estável em malha fechada (os polos de malha fechada ficam em $-20,62$, $-5,46$, $-3,89$, $-0,41$ e $-0,13$, todos no semiplano esquerdo). Na resposta ao degrau unitário em malha fechada, o sistema apresenta tempo de subida $t_r = 2,73\text{ s}$, sobrepasso $M_p = 9,31\%$ e tempo de assentamento $t_s = 23,19\text{ s}$ (critério de $2\%$), valores que servirão de referência para a comparação com os controladores dos itens seguintes.
 
 ![Diagrama de Bode Compensado - Item b](item_b_Bode_Compensado.png)
 
@@ -123,7 +123,7 @@ Para reproduzir uma resposta transitória rápida e bem amortecida, próxima à 
 
 $$C_c(s) = \frac{b_1 s + b_0}{s + a_0}$$
 
-Como a planta tem grau 3 e o controlador tem grau 1, a malha fechada possui 4 polos, enquanto o controlador oferece 3 parâmetros livres ($a_0, b_1, b_0$). Assim, podemos fixar 3 polos e o quarto fica determinado pela igualdade polinomial. Escolhemos o par dominante em $s_{1,2} = -0,90 \pm j0,50$, que corresponde a:
+Como a planta tem grau 3 e o controlador tem grau 1, a malha fechada possui 4 polos, enquanto o controlador oferece 3 parâmetros livres ($a_0, b_1, b_0$). Assim, podemos fixar 3 polos e o quarto fica determinado pela igualdade polinomial. Para manter um tempo de subida próximo ao do item (b) ($t_r = 2,73\text{ s}$) com elevado amortecimento — coerente com a margem de fase acima de $80^\circ$ obtida em (b), que para um sistema de segunda ordem corresponde a $\zeta \approx MF/100 \approx 0,83$ —, escolhemos o par dominante em $s_{1,2} = -0,90 \pm j0,50$, que corresponde a:
 
 $$\omega_n = \sqrt{0,90^2 + 0,50^2} = 1,03\text{ rad/s}, \qquad \zeta = \frac{0,90}{1,03} = 0,87$$
 
@@ -165,7 +165,7 @@ Em relação ao compensador avanço-atraso, o controlador por alocação de polo
 
 ### Projeto do Controlador PID
 
-Adotamos um controlador PID na forma padrão:
+Adotamos um controlador PID na forma paralela:
 
 $$C_{\text{PID}}(s) = K_p + \frac{K_i}{s} + K_d s = \frac{K_d s^2 + K_p s + K_i}{s}$$
 
@@ -175,7 +175,7 @@ A equação característica em malha fechada é:
 
 $$s^2(s+8)(s+20) + 160(K_d s^2 + K_p s + K_i) = s^4 + 28s^3 + (160 + 160K_d)s^2 + 160K_p s + 160K_i = 0$$
 
-Repare que o coeficiente de $s^3$ não depende dos ganhos do PID, então a soma dos quatro polos de malha fechada é fixa em $-28$. Para conseguir uma resposta transitória comparável à do item (b), escolhemos três polos reais negativos em $s_1 = -0,55$, $s_2 = -0,85$ e $s_3 = -8,00$ (este último cancelando o polo da planta em $-8$). O quarto polo fica automaticamente determinado por:
+Repare que o coeficiente de $s^3$ não depende dos ganhos do PID, então a soma dos quatro polos de malha fechada é fixa em $-28$. Para conseguir uma resposta transitória comparável à do item (b) e, ao mesmo tempo, conter o sobrepasso adicional induzido pelos zeros do PID, escolhemos três polos reais negativos em $s_1 = -0,55$, $s_2 = -0,85$ e $s_3 = -8,00$ (este último cancelando o polo da planta em $-8$). O quarto polo fica automaticamente determinado por:
 
 $$s_4 = -28 - (-0,55 - 0,85 - 8,00) = -18,60$$
 
@@ -191,7 +191,7 @@ $$160K_p = 220,76 \implies K_p = 1,3797$$
 
 $$160K_i = 69,56 \implies K_i = 0,4348$$
 
-Na forma paralela com constantes de tempo $C_{\text{PID}}(s) = K_p\left(1 + \frac{1}{T_i s} + T_d s\right)$, isso corresponde a $T_i = K_p/K_i = 3,17\text{ s}$ e $T_d = K_d/K_p = 0,12\text{ s}$. Calculando as raízes do numerador $0,1657s^2 + 1,3797s + 0,4348 = 0$, encontramos os dois zeros do controlador em $z_1 = -8,00$ e $z_2 = -0,33$.
+Na forma padrão (ideal) com constantes de tempo $C_{\text{PID}}(s) = K_p\left(1 + \frac{1}{T_i s} + T_d s\right)$, isso corresponde a $T_i = K_p/K_i = 3,17\text{ s}$ e $T_d = K_d/K_p = 0,12\text{ s}$. Calculando as raízes do numerador $0,1657s^2 + 1,3797s + 0,4348 = 0$, encontramos os dois zeros do controlador em $z_1 = -8,00$ e $z_2 = -0,33$.
 
 ### Verificação e Comparação com o Item (b)
 
@@ -215,7 +215,7 @@ Como $\det(\mathcal{M}_c) = -1 \neq 0$, a matriz tem posto completo igual a 3 e 
 
 ### Cálculo dos Ganhos $\mathbf{K}$ e $N_r$
 
-Adotando a lei de controle $u(t) = -\mathbf{K}\mathbf{x}(t) + N_r r(t)$, escolhemos os mesmos polos dominantes do item (c), $s_{1,2} = -0,90 \pm j0,50$, junto de um terceiro polo mais rápido em $s_3 = -12,0$. O polinômio característico desejado é:
+Adotando a lei de controle $u(t) = -\mathbf{K}\mathbf{x}(t) + N_r r(t)$, escolhemos os mesmos polos dominantes do item (c), $s_{1,2} = -0,90 \pm j0,50$, junto de um terceiro polo bem mais rápido em $s_3 = -12,0$ (mais de dez vezes distante da parte real dominante, de modo a não alterar a dinâmica principal). O polinômio característico desejado é:
 
 $$P_3(s) = (s^2 + 1,80s + 1,06)(s + 12) = s^3 + 13,80s^2 + 22,66s + 12,72$$
 

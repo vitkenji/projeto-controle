@@ -311,7 +311,7 @@ fprintf('(c) Polos   |  %.2f  |  %.2f  |   %.2f | %.2f | %.2f\n', info_c.RiseTim
 fprintf('(d) PID     |  %.2f  | %.2f  |   %.2f | %.2f | Inf\n', info_d.RiseTime, info_d.Overshoot, info_d.SettlingTime, ess_d);
 fprintf('(e) Estados |  %.2f  |  %.2f  |   %.2f | %.2f | N/A\n', info_e.RiseTime, info_e.Overshoot, info_e.SettlingTime, ess_e);
 
-t = 0:0.02:22;
+t = 0:0.02:28;
 [yb, tb] = step(Tb, t);
 [yc, tc] = step(Tc, t);
 [yd, td] = step(Td, t);
@@ -320,7 +320,7 @@ t = 0:0.02:22;
 f5 = figure('Color', 'w', 'Position', [260 120 900 580]);
 theme(f5, 'light');
 hold on;
-fill([0 22 22 0], [0.98 0.98 1.02 1.02], [0.92 0.94 0.98], 'EdgeColor', 'none', 'DisplayName', 'Faixa de Acomodação (\pm2%)');
+fill([0 28 28 0], [0.98 0.98 1.02 1.02], [0.92 0.94 0.98], 'EdgeColor', 'none', 'DisplayName', 'Faixa de Acomodação (\pm2%)');
 yline(1.0, '--', 'Color', [0.35 0.35 0.35], 'LineWidth', 1.2, 'DisplayName', 'Referência (Degrau Unitário)');
 plot(tb, yb, '-',  'Color', [0 0.28 0.72],  'LineWidth', 2, 'DisplayName', '(b) Domínio da Frequência (Avanço-Atraso)');
 plot(tc, yc, '--', 'Color', [0.82 0.1 0.1], 'LineWidth', 2, 'DisplayName', '(c) Alocação de Polos (FT/LGR)');
@@ -330,6 +330,6 @@ plot(te, ye, ':',  'Color', [0.55 0 0.65],  'LineWidth', 2.4, 'DisplayName', '(e
 legend('Location', 'southeast');
 xlabel('Tempo (s)');
 ylabel('Amplitude y(t)');
-xlim([0 22]); ylim([0 1.18]);
+xlim([0 28]); ylim([0 1.18]);
 grid on;
 exportgraphics(f5, 'item_f_Comparacao_Degrau.png', 'Resolution', 300);
